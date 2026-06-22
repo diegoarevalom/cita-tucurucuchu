@@ -1,0 +1,51 @@
+:root {
+  --bg: #0a0a0a;
+  --bg-card: #111116;
+  --bg-elevated: #1a1a22;
+  --burgundy: #6b0f1a;
+  --burgundy-hover: #8a1422;
+  --purple: #2d1b69;
+  --purple-light: #3d2880;
+  --text: #f5f0eb;
+  --text-muted: #a89f9f;
+  --border: #2a2030;
+
+  font: 16px/150% system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  min-height: 100svh;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  transition: background 0.2s, transform 0.1s, opacity 0.2s;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}

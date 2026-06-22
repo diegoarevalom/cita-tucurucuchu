@@ -1,0 +1,355 @@
+/* ── Layout base ── */
+.app {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 24px 16px;
+}
+
+.vista {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Vista 1 ── */
+.v1-title {
+  font-size: 2.8rem;
+  letter-spacing: -0.5px;
+  text-align: center;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #f5f0eb 30%, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.v1-sub {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.sad-img {
+  max-width: 280px;
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(107, 15, 26, 0.4);
+}
+
+.sad-hint {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* ── Buttons ── */
+.btn-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.btn-si,
+.btn-no {
+  padding: 14px 40px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.btn-si {
+  background: linear-gradient(135deg, var(--burgundy), var(--purple));
+  color: var(--text);
+  box-shadow: 0 4px 20px rgba(107, 15, 26, 0.5);
+}
+.btn-si:hover {
+  background: linear-gradient(135deg, var(--burgundy-hover), var(--purple-light));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(107, 15, 26, 0.6);
+}
+
+.btn-no {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+.btn-no:hover {
+  background: #222;
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+.btn-siguiente {
+  padding: 14px 48px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--burgundy), var(--purple));
+  color: var(--text);
+  box-shadow: 0 4px 20px rgba(107, 15, 26, 0.4);
+  letter-spacing: 0.3px;
+}
+.btn-siguiente:not(:disabled):hover {
+  background: linear-gradient(135deg, var(--burgundy-hover), var(--purple-light));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(107, 15, 26, 0.5);
+}
+
+/* ── Section title shared ── */
+.section-title {
+  font-size: 1.6rem;
+  color: var(--text);
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ── Vista 2 ── */
+.v2-content {
+  display: flex;
+  gap: 32px;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Calendar ── */
+.calendar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  min-width: 280px;
+  flex: 1 1 280px;
+  max-width: 320px;
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.cal-month {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+.cal-nav {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.cal-nav:not(:disabled):hover {
+  background: var(--purple);
+  border-color: var(--purple-light);
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.cal-weekdays span {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  background: transparent;
+  color: var(--text);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  border: 1px solid transparent;
+  padding: 0;
+}
+.cal-day:not(.past):not(.selected):hover {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+.cal-day.past {
+  color: var(--text-muted);
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.cal-day.selected {
+  background: linear-gradient(135deg, var(--burgundy), var(--purple));
+  color: var(--text);
+  font-weight: 700;
+  border-color: transparent;
+}
+
+/* ── Horarios ── */
+.horarios-section {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.horarios-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.horarios-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.horario-btn {
+  padding: 10px 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.horario-btn:hover {
+  background: var(--bg-elevated);
+  border-color: var(--purple-light);
+}
+.horario-btn.selected {
+  background: linear-gradient(135deg, var(--burgundy), var(--purple));
+  border-color: transparent;
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ── Vista 3 — Platos ── */
+.platos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.plato-btn {
+  padding: 18px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.plato-btn:hover {
+  background: var(--bg-elevated);
+  border-color: var(--purple-light);
+  transform: translateY(-2px);
+}
+.plato-btn.selected {
+  background: linear-gradient(135deg, var(--burgundy), var(--purple));
+  border-color: transparent;
+  color: var(--text);
+  font-weight: 700;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(107, 15, 26, 0.4);
+}
+
+/* ── Vista 4 — Confirmación ── */
+.vista4 {
+  gap: 28px;
+}
+
+.v4-title {
+  font-size: 3rem;
+  letter-spacing: 2px;
+  text-align: center;
+  white-space: nowrap;
+  padding: 16px 16px 8px;
+  background: linear-gradient(135deg, #ff6b6b 20%, #c084fc 60%, #f5f0eb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.85; }
+}
+
+.v4-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 32px rgba(107, 15, 26, 0.25);
+}
+
+.v4-item {
+  font-size: 1.1rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.v4-msg {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 520px) {
+  .v1-title {
+    font-size: 2rem;
+  }
+  .v4-title {
+    font-size: 1.9rem;
+    letter-spacing: 1px;
+    padding: 14px 12px 6px;
+  }
+  .v4-card {
+    padding: 20px 24px;
+  }
+  .platos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .horarios-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
